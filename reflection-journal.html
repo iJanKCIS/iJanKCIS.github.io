@@ -60,6 +60,22 @@
         <div class="timeline-item">
           <span class="entry-date">2026-11-10 — Harvard CS50</span>
           <p class="field-label">What I worked on today</p>
+          <p>Today, I continued working on the additional CS50 problem sets from previous units. I worked on the Runoff problem, which involves implementing a ranked-choice voting system in C. Building on the previous Plurality exercise, this problem introduces a more complicated election mechanism in which voters rank candidates according to their preferences. I implemented several functions, including vote, tabulate, print_winner, find_min, is_tie, and eliminate, to record voter preferences, calculate vote totals, identify the candidate with the fewest votes, and eliminate candidates until a winner is determined.
+</p>
+          <p class="field-label">Challenges</p>
+          <p>The challenging part was understanding how to manage the multiple rounds of voting while keeping track of each voter's original preferences. Unlike the Plurality problem, where each voter only casts one vote, Runoff requires the program to redistribute votes according to the next available preference whenever a candidate is eliminated. This required me to work with a two-dimensional array to store voter preferences and use additional conditions to determine which candidates are still eligible to receive votes. I handled this by separating the election process into individual functions and understanding the purpose of each stage before combining them into the main program.
+</p>
+          <p class="field-label">Focus Self-Evaluation</p>
+          <p>I would rate my focus today a 4 because I spent the session working through a relatively complex programming problem that required me to combine several concepts from previous units. I was particularly focused on understanding the relationship between the different functions and how information is transferred between them. This exercise also required more logical thinking than the previous assignments, since a small mistake in one function could affect the entire election process.
+</p>
+          <p class="field-label">Next step</p>
+          <p>I will continue working on the remaining additional exercises because they provide a good opportunity to strengthen my understanding of C through practical applications. I also want to spend more time testing different scenarios, especially cases involving tied elections, eliminated candidates, and multiple rounds of voting. Since the complexity of these exercises is gradually increasing, I will keep practicing how to break down larger problems into smaller functions and construct a complete program systematically. This will hopefully help me become more independent when approaching unfamiliar programming challenges and prepare me for my final project.
+</p>
+        </div>
+        
+        <div class="timeline-item">
+          <span class="entry-date">2026-11-10 — Harvard CS50</span>
+          <p class="field-label">What I worked on today</p>
           <p>Today, I continued working on the additional CS50 problem sets that I had missed from previous units. This time, I worked on the Plurality problem, which involves implementing a simple election system in C. The program stores candidates in an array using a custom structure (struct) that contains each candidate's name and vote count. I implemented the vote function to identify valid votes using strcmp and update the corresponding candidate's vote total, as well as the print_winner function to identify and display the candidate or candidates with the highest number of votes.
 </p>
           <p class="field-label">Challenges</p>
