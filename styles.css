@@ -1,224 +1,796 @@
 
-/* ============================================================
-   Learning Journal — rubric-oriented refinements
-   Priorities: reflection > organization > evidence > design
-   ============================================================ */
+/* =========================================================
+   LEARNER PORTFOLIO — FINAL STYLESHEET
+   Design: restrained, dark, technology-oriented
+   Priority: readability, organization, maintainability
+   ========================================================= */
 
-/* ---------- Journal structure ---------- */
+/* ---------- 1. DESIGN SYSTEM ---------- */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0D1117;
+  --bg-elevated: #131B24;
+  --bg-sidebar: #0A0F15;
+  --bg-hover: #18232E;
+
+  --line: #25313D;
+  --line-soft: #1B2631;
+
+  --blue: #63C5D8;
+  --blue-soft: #91D8E5;
+  --cyan-dim: #294D59;
+
+  --white: #E6EDF3;
+  --muted: #8795A3;
+  --muted-dark: #647381;
+
+  --success: #8FC9A5;
+  --warning: #D6B779;
+
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --sidebar-width: 250px;
+  --content-width: 1100px;
+
+  --radius: 8px;
+  --transition: 160ms ease;
+}
+
+/* ---------- 2. GLOBAL RESET ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+img {
+  display: block;
+  height: auto;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--blue-soft);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--cyan-dim);
+  color: var(--white);
+}
+
+/* ---------- 3. TYPOGRAPHY ---------- */
+
+h1,
+h2,
+h3,
+h4 {
+  margin-top: 0;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+h4 {
+  font-size: 1rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  color: #B7C2CC;
+}
+
+strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+small,
+.caption {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+code,
+pre,
+.mono,
+.journal-date,
+.journal-session,
+.project-meta,
+.entry-date,
+.field-label,
+.section-index {
+  font-family: var(--font-mono);
+}
+
+pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-sidebar);
+  color: var(--white);
+}
+
+/* ---------- 4. MAIN LAYOUT ---------- */
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 2rem 1.4rem;
+  overflow-y: auto;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--line);
+}
+
+.main {
+  min-width: 0;
+  min-height: 100vh;
+}
+
+.content {
+  width: min(100% - 4rem, var(--content-width));
+  margin: 0 auto;
+  padding: 3.5rem 0 5rem;
+}
+
+/* ---------- 5. SIDEBAR AND NAVIGATION ---------- */
+
+.brand {
+  margin-bottom: 0.35rem;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.brand-sub {
+  margin-bottom: 2.5rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.nav a {
+  display: block;
+  padding: 0.7rem 0.85rem;
+  border-left: 2px solid transparent;
+  border-radius: 0 5px 5px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  transition:
+    color var(--transition),
+    background var(--transition),
+    border-color var(--transition);
+}
+
+.nav a:hover {
+  background: var(--bg-hover);
+  color: var(--white);
+}
+
+.nav a.active,
+.nav a[aria-current="page"] {
+  border-left-color: var(--blue);
+  background: var(--bg-elevated);
+  color: var(--blue-soft);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 2rem;
+  color: var(--muted-dark);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.8;
+}
+
+/* ---------- 6. MOBILE NAVIGATION ---------- */
+
+.mobile-topbar,
+.mobile-nav {
+  display: none;
+}
+
+/* ---------- 7. SECTION HEADINGS ---------- */
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin: 3rem 0 1.3rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-heading h2,
+.section-heading h3 {
+  margin: 0;
+}
+
+.section-index {
+  color: var(--blue);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.section-description {
+  max-width: 720px;
+  margin-top: -0.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+/* ---------- 8. PANELS AND STATUS ---------- */
+
+.panel {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.panel + .panel {
+  margin-top: 1rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.025em;
+}
+
+.status-complete {
+  color: var(--success);
+  border-color: #355846;
+}
+
+.status-progress {
+  color: var(--blue-soft);
+  border-color: var(--cyan-dim);
+}
+
+.status-pending {
+  color: var(--warning);
+  border-color: #594C30;
+}
+
+/* ---------- 9. PROGRESS OVERVIEW ---------- */
+
+.progress-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.progress-overview > * {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.progress-number {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--blue-soft);
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.progress-description {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- 10. LEARNING JOURNAL ---------- */
 
 .journal {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 1.25rem;
 }
 
 .journal-entry {
-  padding: 30px 0;
-  border-bottom: 1px solid var(--line-soft);
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  scroll-margin-top: 2rem;
 }
 
-.journal-entry:first-child {
-  padding-top: 8px;
+.journal-entry:hover {
+  border-color: #354554;
 }
 
 .journal-header {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 16px;
-  margin-bottom: 14px;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line-soft);
 }
 
-.journal-date {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+.journal-header h3 {
+  margin: 0;
+}
+
+.journal-date,
+.entry-date {
   color: var(--blue-soft);
+  font-size: 0.78rem;
   letter-spacing: 0.025em;
 }
 
 .journal-session {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--muted-dark);
-}
-
-.journal-entry h2 {
-  margin: 0 0 12px;
-  font-size: 1.3rem;
-}
-
-.journal-entry p {
   color: var(--muted);
-  line-height: 1.75;
-  max-width: 680px;
+  font-size: 0.72rem;
 }
-
-/* Reflection sections */
 
 .reflection-block {
-  margin-top: 20px;
-  padding-left: 15px;
-  border-left: 2px solid var(--line);
+  margin-top: 1rem;
 }
 
-.reflection-label {
+.reflection-block p:last-child {
+  margin-bottom: 0;
+}
+
+.reflection-label,
+.field-label {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--muted-dark);
-  margin-bottom: 5px;
-  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+  color: var(--blue-soft);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.reflection-block p {
-  color: var(--white);
-  font-size: 0.9rem;
-  margin-bottom: 14px;
-}
-
-.reflection-block .next-step {
+.reflection-block.next-step {
+  margin-top: 1.25rem;
+  padding: 0.9rem 1rem;
   border-left: 2px solid var(--blue);
-  padding-left: 12px;
-  margin-left: -17px;
+  background: #101A23;
 }
 
-/* ---------- Session overview ---------- */
+/* ---------- 11. TIMELINE ---------- */
 
-.progress-overview {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  padding: 22px 0;
-  border-top: 1px solid var(--line-soft);
-  border-bottom: 1px solid var(--line-soft);
-  margin: 28px 0 36px;
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-left: 0.4rem;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--line);
 }
 
-.progress-number {
-  font-family: var(--font-head);
-  font-size: 1.8rem;
-  font-weight: 600;
-  color: var(--white);
-  letter-spacing: -0.04em;
+.timeline-item {
+  position: relative;
 }
 
-.progress-description {
-  display: block;
-  font-size: 0.78rem;
-  color: var(--muted);
+.timeline-item::before {
+  position: absolute;
+  top: 0.45rem;
+  left: -1.85rem;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  background: var(--bg);
+  content: "";
 }
 
-/* ---------- Projects ---------- */
+/* ---------- 12. PROJECTS ---------- */
 
 .project-list {
   display: flex;
   flex-direction: column;
+  gap: 1rem;
 }
 
 .project-item {
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line-soft);
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
 }
 
 .project-item h3 {
-  margin-bottom: 6px;
+  margin-bottom: 0.45rem;
 }
 
-.project-item p {
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin-bottom: 10px;
+.project-item p:last-child {
+  margin-bottom: 0;
 }
 
 .project-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--muted-dark);
+  gap: 0.5rem 1rem;
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 0.72rem;
 }
 
-/* ---------- Evidence ---------- */
+/* ---------- 13. EVIDENCE ---------- */
+
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
 
 .evidence-card {
-  background: transparent;
-  border: 1px solid var(--line-soft);
-  border-radius: 5px;
-  padding: 18px;
-  transition: border-color 0.2s ease;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  transition: border-color var(--transition);
 }
 
 .evidence-card:hover {
-  border-color: var(--cyan-dim);
-  background: rgba(145, 216, 229, 0.02);
+  border-color: #3B5666;
+}
+
+.evidence-card img,
+.evidence-card video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-sidebar);
+}
+
+.evidence-card-content {
+  padding: 1rem;
+}
+
+.evidence-card h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+}
+
+.evidence-card p {
+  margin-bottom: 0.7rem;
+  font-size: 0.88rem;
 }
 
 .evidence-type {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
+  display: inline-block;
+  margin-bottom: 0.5rem;
   color: var(--blue-soft);
-  margin-bottom: 8px;
-  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
-/* ---------- Bio ---------- */
+/* ---------- 14. LEARNER BIO ---------- */
 
 .bio {
-  max-width: 620px;
+  max-width: 780px;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
 }
 
-.bio p {
-  font-size: 0.98rem;
-  line-height: 1.85;
-  color: var(--muted);
+.bio p:last-child {
+  margin-bottom: 0;
 }
 
-.bio strong {
-  color: var(--white);
-  font-weight: 500;
+.bio-subheading {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--blue-soft);
+  font-family: var(--font-heading);
+  font-size: 1rem;
 }
 
-/* ---------- Section headings ---------- */
+/* ---------- 15. TABLES ---------- */
 
-.section-heading {
-  margin-bottom: 24px;
-}
-
-.section-heading p {
-  color: var(--muted);
+table {
+  width: 100%;
+  border-collapse: collapse;
   font-size: 0.9rem;
 }
 
-.section-index {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--blue-soft);
-  margin-bottom: 8px;
-  display: block;
+th,
+td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
 }
 
-/* ---------- Responsive refinements ---------- */
+th {
+  background: var(--bg-sidebar);
+  color: var(--blue-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+td {
+  color: #B7C2CC;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------- 16. GENERAL DETAILS ---------- */
+
+.placeholder-note {
+  padding: 1rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+hr.rule {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+ul,
+ol {
+  padding-left: 1.4rem;
+  color: #B7C2CC;
+}
+
+li {
+  margin-bottom: 0.35rem;
+}
+
+blockquote {
+  margin: 1.25rem 0;
+  padding: 0.5rem 1rem;
+  border-left: 2px solid var(--blue);
+  color: var(--muted);
+}
+
+/* ---------- 17. SCROLLBAR ---------- */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #354554 var(--bg-sidebar);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-sidebar);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: #354554;
+}
+
+/* ---------- 18. RESPONSIVE: TABLET ---------- */
+
+@media (max-width: 860px) {
+  :root {
+    --sidebar-width: 210px;
+  }
+
+  .content {
+    width: min(100% - 3rem, var(--content-width));
+  }
+
+  .progress-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 19. RESPONSIVE: MOBILE ---------- */
 
 @media (max-width: 600px) {
+  .shell {
+    display: block;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .mobile-topbar {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 58px;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-sidebar);
+  }
+
+  .mobile-nav {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-sidebar);
+    scrollbar-width: none;
+  }
+
+  .mobile-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-nav a {
+    flex: 0 0 auto;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .mobile-nav a.active,
+  .mobile-nav a[aria-current="page"] {
+    border-color: var(--cyan-dim);
+    color: var(--blue-soft);
+  }
+
+  .content {
+    width: calc(100% - 2rem);
+    padding: 2rem 0 3rem;
+  }
+
   .progress-overview {
-    gap: 12px;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+
+  .progress-overview > * {
+    padding: 1rem;
   }
 
   .progress-number {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
   }
 
-  .journal-entry {
-    padding: 24px 0;
+  .journal-entry,
+  .panel,
+  .bio {
+    padding: 1.1rem;
   }
 
   .journal-header {
     flex-direction: column;
-    gap: 4px;
+    align-items: flex-start;
   }
 
   .evidence-grid {
     grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    margin-top: 2.25rem;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- 20. REDUCED MOTION ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
