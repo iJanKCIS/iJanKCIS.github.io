@@ -1,25 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Reflection Journal — Learner Portfolio</title>
-
   <link rel="stylesheet" href="styles.css">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
 </head>
-
 <body>
 
   <!-- Mobile Header -->
@@ -37,17 +23,11 @@
   </div>
 
   <div class="shell">
-
     <!-- Sidebar -->
     <aside class="sidebar">
-
       <div>
         <a href="index.html" class="brand">learner.log</a>
-
-        <div class="brand-sub">
-          grade 11 · school year
-        </div>
-
+        <div class="brand-sub">grade 11 · school year</div>
         <nav class="nav">
           <a href="index.html">Home</a>
           <a href="course-log.html">Course log</a>
@@ -56,259 +36,194 @@
           <a href="evidence.html">Evidence</a>
         </nav>
       </div>
-
-      <div class="sidebar-footer">
-        updated: 2026-12-16
-      </div>
-
+      <div class="sidebar-footer">updated: 2026-12-16</div>
     </aside>
 
-    <!-- Main Content -->
     <main class="main">
-
-      <div class="content" style="max-width: 900px;">
-
+      <div class="content">
         <span class="tag">reflection journal</span>
-
         <h1>Reflection Journal</h1>
-
-        <p class="lede">
-          A collection of reflections documenting my learning process,
-          challenges, progress, and developing understanding throughout
-          the VLD course.
-        </p>
+        <p class="lede">A dated entry after every session — newest at the top. Each one uses the same template so it's easy to scan back through.</p>
 
         <hr class="rule">
 
-        <!-- 01: Learning Reflections -->
-        <section>
+        <div class="timeline">
 
-          <div class="section-heading">
-            <span class="section-index">01</span>
-            <h2>Learning Reflections</h2>
+          <div class="timeline-item">
+            <span class="entry-date">2026-12-08 — Harvard CS50</span>
+            <p class="field-label">What I worked on today</p>
+            <p>Today, I worked on the Volume problem set in CS50, where I implemented a C program to modify the volume of a .wav audio file. The program reads the original audio file, copies its header, and adjusts each audio sample by multiplying it by a scaling factor before writing the modified data into a new file.</p>
+            <p class="field-label">Challenges</p>
+            <p>The main challenge was working with file operations and understanding how audio data is stored in binary form. I had to learn how to use fread and fwrite to process the audio samples while preserving the original file header. I also needed to pay attention to the different data types, particularly int16_t and uint8_t, to ensure that the data was handled correctly.</p>
+            <p class="field-label">Focus Self-Evaluation</p>
+            <p>I would rate my focus a 4 because I was actively learning new concepts and applying them to a practical programming task.</p>
+            <p class="field-label">Next step</p>
+            <p>I will continue working on the remaining exercises and keep exploring how C can interact with files and data beyond ordinary text and numerical inputs. I hope to become more comfortable with these lower-level programming concepts as I progress through the course.</p>
           </div>
 
-          <p class="section-description">
-            Personal reflections on the concepts I have learned,
-            difficulties I have encountered, and how my understanding
-            of programming and computer science has developed.
-          </p>
-
-          <div class="evidence-grid">
-
-            <!-- Reflection Entry 01 -->
-            <article class="evidence-card">
-
-              <div class="evidence-card-content">
-
-                <span class="evidence-type">
-                  LEARNING REFLECTION
-                </span>
-
-                <h3>Getting Started with CS50</h3>
-
-                <p>
-                  My initial reflections on learning computer science,
-                  understanding programming fundamentals, and
-                  developing a more systematic approach to
-                  problem-solving.
-                </p>
-
-                <div class="project-meta">
-                  <span>September 2026</span>
-                  <span>To be updated</span>
-                </div>
-
-              </div>
-
-            </article>
-
-            <!-- Reflection Entry 02 -->
-            <article class="evidence-card">
-
-              <div class="evidence-card-content">
-
-                <span class="evidence-type">
-                  LEARNING REFLECTION
-                </span>
-
-                <h3>Developing Algorithmic Thinking</h3>
-
-                <p>
-                  Reflections on applying logical reasoning,
-                  breaking complex problems into smaller steps,
-                  and understanding the importance of algorithms
-                  in programming.
-                </p>
-
-                <div class="project-meta">
-                  <span>October–November 2026</span>
-                  <span>To be updated</span>
-                </div>
-
-              </div>
-
-            </article>
-
-            <!-- Reflection Entry 03 -->
-            <article class="evidence-card">
-
-              <div class="evidence-card-content">
-
-                <span class="evidence-type">
-                  LEARNING REFLECTION
-                </span>
-
-                <h3>Applying Programming Concepts</h3>
-
-                <p>
-                  Reflections on completing programming assignments,
-                  identifying mistakes, improving code, and applying
-                  previously learned concepts to more challenging
-                  problems.
-                </p>
-
-                <div class="project-meta">
-                  <span>December 2026</span>
-                  <span>To be updated</span>
-                </div>
-
-              </div>
-
-            </article>
-
+          <div class="timeline-item">
+            <span class="entry-date">2026-12-01 — Harvard CS50</span>
+            <p class="field-label">What I worked on today</p>
+            <p>Today, I continued working on the additional CS50 problem sets from previous units. I worked on the Runoff problem, which involves implementing a ranked-choice voting system in C. Building on the previous Plurality exercise, this problem introduces a more complicated election mechanism in which voters rank candidates according to their preferences. I implemented several functions, including vote, tabulate, print_winner, find_min, is_tie, and eliminate, to record voter preferences, calculate vote totals, identify the candidate with the fewest votes, and eliminate candidates until a winner is determined.</p>
+            <p class="field-label">Challenges</p>
+            <p>The challenging part was understanding how to manage the multiple rounds of voting while keeping track of each voter's original preferences. Unlike the Plurality problem, where each voter only casts one vote, Runoff requires the program to redistribute votes according to the next available preference whenever a candidate is eliminated. This required me to work with a two-dimensional array to store voter preferences and use additional conditions to determine which candidates are still eligible to receive votes. I handled this by separating the election process into individual functions and understanding the purpose of each stage before combining them into the main program.</p>
+            <p class="field-label">Focus Self-Evaluation</p>
+            <p>I would rate my focus today a 4 because I spent the session working through a relatively complex programming problem that required me to combine several concepts from previous units. I was particularly focused on understanding the relationship between the different functions and how information is transferred between them. This exercise also required more logical thinking than the previous assignments, since a small mistake in one function could affect the entire election process.</p>
+            <p class="field-label">Next step</p>
+            <p>I will continue working on the remaining additional exercises because they provide a good opportunity to strengthen my understanding of C through practical applications. I also want to spend more time testing different scenarios, especially cases involving tied elections, eliminated candidates, and multiple rounds of voting. Since the complexity of these exercises is gradually increasing, I will keep practicing how to break down larger problems into smaller functions and construct a complete program systematically. This will hopefully help me become more independent when approaching unfamiliar programming challenges and prepare me for my final project.</p>
           </div>
 
-        </section>
-
-        <!-- 02: Challenges and Growth -->
-        <section>
-
-          <div class="section-heading">
-            <span class="section-index">02</span>
-            <h2>Challenges and Growth</h2>
+          <div class="timeline-item">
+            <span class="entry-date">2026-11-24 — Harvard CS50</span>
+            <p class="field-label">What I worked on today</p>
+            <p>Today, I continued working on the additional CS50 problem sets that I had missed from previous units. This time, I worked on the Plurality problem, which involves implementing a simple election system in C. The program stores candidates in an array using a custom structure (struct) that contains each candidate's name and vote count. I implemented the vote function to identify valid votes using strcmp and update the corresponding candidate's vote total, as well as the print_winner function to identify and display the candidate or candidates with the highest number of votes.</p>
+            <p class="field-label">Challenges</p>
+            <p>The challenging part was understanding how to combine arrays, structures, and functions to construct a complete program. Although I had previously learned about arrays and basic data manipulation, using a structure to organize multiple attributes of each candidate required me to think more carefully about how information is stored and accessed. I also had to understand how strcmp works when comparing strings, since comparing candidate names requires a different approach from comparing numerical values. I handled this by separating the program into smaller functions and using loops to iterate through the candidates and process their information.</p>
+            <p class="field-label">Focus Self-Evaluation</p>
+            <p>I would rate my focus today a 4 because I was actively applying several concepts from previous units to solve a more comprehensive programming problem. Unlike exercises that focus on a single programming concept, this task required me to integrate different elements of C into one functioning system. I also spent time examining the logic behind each function to ensure that I understood the reasoning rather than simply following the instructions.</p>
+            <p class="field-label">Next step</p>
+            <p>I will continue working on these additional problem sets because they provide opportunities to combine the programming concepts I have learned so far. I also want to pay more attention to testing edge cases, such as elections with tied winners, invalid votes, or different numbers of candidates. By doing so, I can develop a better understanding of how to construct reliable programs and improve my ability to independently solve more complicated programming problems.</p>
           </div>
 
-          <p class="section-description">
-            Reflections on the difficulties encountered during
-            the course and the strategies used to overcome them.
-          </p>
-
-          <div class="evidence-grid">
-
-            <!-- Challenges -->
-            <article class="evidence-card">
-
-              <div class="evidence-card-content">
-
-                <span class="evidence-type">
-                  CHALLENGES
-                </span>
-
-                <h3>Problems and Difficulties</h3>
-
-                <p>
-                  Documentation of challenging assignments,
-                  programming errors, and concepts that required
-                  additional time and effort to understand.
-                </p>
-
-                <div class="project-meta">
-                  <span>Ongoing</span>
-                </div>
-
-              </div>
-
-            </article>
-
-            <!-- Growth -->
-            <article class="evidence-card">
-
-              <div class="evidence-card-content">
-
-                <span class="evidence-type">
-                  PERSONAL DEVELOPMENT
-                </span>
-
-                <h3>Progress and Improvements</h3>
-
-                <p>
-                  Documentation of improvements in logical reasoning,
-                  independent problem-solving, programming skills,
-                  and the ability to approach unfamiliar problems.
-                </p>
-
-                <div class="project-meta">
-                  <span>Ongoing</span>
-                </div>
-
-              </div>
-
-            </article>
-
+          <div class="timeline-item">
+            <span class="entry-date">2026-11-17 — Harvard CS50</span>
+            <p class="field-label">What I worked on today</p>
+            <p>Today, I continued working on the additional CS50 problem sets that I had missed from previous units. This time, I worked on the Readability problem, which involves developing a C program to calculate the approximate reading grade level of a given text. The program uses the number of letters, words, and sentences in the text to calculate its readability level and then outputs the corresponding grade. Through this exercise, I practiced applying algorithms and string manipulation in C to process textual information and produce a meaningful result.</p>
+            <p class="field-label">Challenges</p>
+            <p>The challenging part was translating the instructions into a mathematical and computational process. Unlike the previous Mario exercise, which mainly involved controlling loops to construct a visual pattern, this problem required me to analyze a piece of text and extract specific information from it. I had to pay attention to how letters, words, and sentences are counted, as well as how these values are used in the readability formula. I handled this by breaking the problem into smaller components and implementing each counting process separately before combining them into the final calculation.</p>
+            <p class="field-label">Focus Self-Evaluation</p>
+            <p>I would rate my focus today a 4 because I was actively applying my knowledge of C to a more complex problem. I particularly appreciated that this exercise required me to work with actual text rather than simply manipulating numerical values or constructing patterns. It encouraged me to think about how programming can be used to analyze information and solve problems beyond conventional mathematical calculations.</p>
+            <p class="field-label">Next step</p>
+            <p>I will continue working on the additional problem sets from previous units because I believe that practical application is essential to developing a solid understanding of programming. I also want to become more independent when approaching unfamiliar problems, especially those that require translating written instructions into computational logic. By completing these exercises, I hope to strengthen my ability to approach different types of problems systematically and prepare myself for the more advanced materials and final project.</p>
           </div>
 
-        </section>
-
-        <!-- 03: Future Reflections -->
-        <section>
-
-          <div class="section-heading">
-            <span class="section-index">03</span>
-            <h2>Looking Forward</h2>
+          <div class="timeline-item">
+            <span class="entry-date">2026-11-10 — Harvard CS50</span>
+            <p class="field-label">What I worked on today</p>
+            <p>Today, I continued working on the additional problem sets from previous CS50 units that I had missed. Specifically, I focused on exercises related to arrays and algorithms in C. These problems required me to apply my understanding of data storage, array manipulation, and algorithmic logic to solve programming tasks independently. Rather than moving directly to new course materials, I wanted to make sure that I had sufficiently practiced the foundational concepts from the previous units.</p>
+            <p class="field-label">Challenges</p>
+            <p>The main challenge was translating the theoretical knowledge from the lectures into actual working code. Although I had already learned about arrays and algorithms, applying them to different problem scenarios required me to think more carefully about the logic and structure of my programs. I handled this by breaking down each problem into smaller steps and referring back to the course materials whenever I encountered concepts that I could not immediately apply.</p>
+            <p class="field-label">Focus Self-Evaluation</p>
+            <p>I would rate my focus today a 4 because I was actively working through the exercises and concentrating on applying what I had previously learned. Since these were additional assignments rather than required new materials, I had to motivate myself to go back and complete them while maintaining a consistent learning pace.</p>
+            <p class="field-label">Next step</p>
+            <p>I will continue completing the remaining exercises from previous units before moving too far ahead in the course. I believe that having a strong foundation in fundamental programming concepts is important because more advanced algorithms will require me to combine multiple skills rather than rely on individual concepts. I will also try to solve more problems independently before referencing the solutions, so I can better evaluate my actual understanding and improve my problem-solving efficiency.</p>
           </div>
 
-          <p class="section-description">
-            Reflections on future learning objectives and how the
-            knowledge acquired throughout CS50 can be applied
-            beyond the course.
-          </p>
-
-          <div class="evidence-grid">
-
-            <article class="evidence-card">
-
-              <div class="evidence-card-content">
-
-                <span class="evidence-type">
-                  FUTURE GOALS
-                </span>
-
-                <h3>Connecting Programming with Artificial Intelligence</h3>
-
-                <p>
-                  Exploring how programming fundamentals and
-                  computational thinking can be extended toward
-                  artificial intelligence, including the development
-                  of practical applications and independent projects.
-                </p>
-
-                <div class="project-meta">
-                  <span>Future learning objective</span>
-                </div>
-
-              </div>
-
-            </article>
-
+          <div class="timeline-item">
+            <span class="entry-date">2026-11-03 — Harvard CS50</span>
+            <p class="field-label">What I worked on today</p>
+            <p>Today, I discovered that there were additional problem sets from previous units that I had not completed yet. As a result, I decided to go back and work on one of them, specifically the Mario problem set, which involves creating pyramids using for loops in C. I practiced using nested loops to control the number of rows and the arrangement of spaces and hashes, eventually constructing the desired pyramid structure.</p>
+            <p class="field-label">Challenges</p>
+            <p>The challenging part was understanding how to coordinate multiple for loops to generate the correct pyramid shape. Although I was already familiar with loops, applying nested loops to control both the horizontal and vertical dimensions of a structure required more careful planning. I handled this by breaking down the pyramid into individual rows and figuring out the relationship between the number of spaces and hashes in each row before translating the logic into code.</p>
+            <p class="field-label">Focus Self-Evaluation</p>
+            <p>I would rate my focus today a 4 because I was actively working on applying my previous knowledge of C to an actual programming problem. Rather than simply reviewing the course materials, I had to think through the logic independently and test whether my implementation produced the expected result.</p>
+            <p class="field-label">Next step</p>
+            <p>I will continue looking for additional problem sets from previous units to ensure that I have fully practiced the concepts I learned. I also want to challenge myself with problems that require combining multiple programming concepts, rather than completing tasks that only test one particular skill. This will help me develop stronger problem-solving abilities and become more confident in implementing algorithms independently.</p>
           </div>
 
-        </section>
+          <div class="timeline-item">
+            <span class="entry-date">2026-10-27 — Harvard CS50</span>
+            <p class="field-label">What I worked on today</p>
+            <p>Today, I worked on learning the materials for Unit 3: Algorithms in CS50. I studied the foundational concepts behind algorithms, including how different approaches can affect the efficiency of a program. Building on my previous understanding of programming in C, I focused on understanding how algorithms operate and how their efficiency can be evaluated when processing data.</p>
+            <p class="field-label">Challenges</p>
+            <p>The challenging part today was understanding the logic behind different algorithms and how to evaluate their efficiency rather than simply understanding what each algorithm does. Since algorithms involve more than just writing code, I had to pay attention to the reasoning and processes behind each operation. I went through the course materials carefully and referred to the examples provided in the lectures to help me understand how the algorithms work in practice.</p>
+            <p class="field-label">Focus Self-Evaluation</p>
+            <p>I would rate my focus today a 4 because I was actively working through the course materials and trying to understand the underlying logic instead of merely completing the lecture. Since algorithms are fundamental to computer science, I wanted to make sure that I could establish a solid understanding of the concepts before moving on to the next unit.</p>
+            <p class="field-label">Next step</p>
+            <p>I will continue this learning approach in the following sessions, especially as the course progresses into more advanced computer science concepts. I would also like to spend more time applying the algorithms I learned to actual programming problems, since understanding the theoretical concepts is only the first step toward being able to implement them independently. By doing so, I hope to strengthen my problem-solving skills and build a more comprehensive foundation for my final project.</p>
+          </div>
 
-        <hr class="rule">
+          <div class="timeline-item">
+            <span class="entry-date">2026-10-20 — Harvard CS50</span>
+            <p class="field-label">What I worked on today</p>
+            <p>I worked on arrays in C in CS50, specifically the Scrabble problem. I wrote a program that asks two players for a word, scores each word using an array of point values for the letters A-Z, and prints which player wins or whether it’s a tie.</p>
+            <p class="field-label">Challenges</p>
+            <p>Today’s session was smooth and I didn’t get stuck for the most part. The part that took the most thought was how a letter turns into a position in the array, since word[i] - 'A' gives a number from 0 to 25 that matches the POINTS list. I checked it by working out a few letters by hand, like 'C' - 'A' being 2, and it made sense quickly. I also made sure punctuation wouldn’t break the program by using “isupper” and “islower” before indexing the array.</p>
+            <p class="field-label">Focus Self-Evaluation</p>
+            <p>I would rate my focus a 4 today. I started on my own and kept going with no prompting, and I finished a working program.</p>
+            <p class="field-label">Next step</p>
+            <p>Since this session was comfortable, next time I’ll test my code with trickier inputs, like mixed capitals, numbers, punctuation, and an empty string. I’ll write down the score I expect first and then compare it to the output. If everything passes, I’ll set myself a harder goal, like rewriting compute_score to handle a different scoring rule, so I’m not only doing what’s easy.</p>
+          </div>
 
-        <!-- Reflection Documentation Note -->
-        <div class="placeholder-note">
-          Reflections will be updated throughout the course.
-          Each entry should document what I learned, what I found
-          challenging, how I approached those challenges, and
-          how the experience contributes to my learning goals.
+          <div class="timeline-item">
+            <span class="entry-date">2026-10-13 — Harvard CS50</span>
+            <p class="field-label">What I worked on today</p>
+            <p>Building on top of my knowledge of the C language, today I learned about using arrays and data storage in memory units.</p>
+            <p class="field-label">Challenges</p>
+            <p>The content was rather not challenging, just the video was a bit long, so I would have to go through them really quickly to get it done in time.</p>
+            <p class="field-label">Focus Self-Evaluation</p>
+            <p>I would rate my focus a 4 today because I went through the course materials fast, so I would have to work hard to keep my concentration to the materials high so I can actually absorb the materials.</p>
+            <p class="field-label">Next step</p>
+            <p>I will continue to work at this rate when I am going through some information that I already have some sense of. I will keep the pace up when I know what I am writing about, so I can secure more time for the final project.</p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="entry-date">2026-10-06 — Harvard CS50</span>
+            <p class="field-label">What I worked on today</p>
+            <p>Today, I continued working on learning the C language, and then I completed the work problems and submitted them to the CS50 repository.</p>
+            <p class="field-label">Challenges</p>
+            <p>The real challenge is applying the skill that I only learned for the second week to a task. Although I do know how to use this knowledge, I cannot apply it as smoothly as I can with other languages that I spent more time with. As a result, I occasionally referenced the course materials again as I completed the task.</p>
+            <p class="field-label">Focus Self-Evaluation</p>
+            <p>I am focused today because I had to switch between doing the task and the course materials, so I would give myself a 4.</p>
+            <p class="field-label">Next step</p>
+            <p>I will keep this curious learning mode when I learn other languages that I am not familiar with in the following units to ensure full understanding of the many coding languages. By doing so, hopefully, I will be able to produce a final project without repetitively going through past course materials over and over again, and the project can be an integration of all that I have learned.</p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="entry-date">2026-09-29 — Harvard CS50</span>
+            <p class="field-label">What I worked on today</p>
+            <p>Today, I worked hard on learning the C language because it is the next unit, Unit 1 (the first unit is titled Unit 0). Since I do not have experience with this language before this course, I will need to separate the learning process and work task because I would want to construct a firm foundational understanding before learning to apply it, so I can have a better control and understanding of the logic behind what I am doing.</p>
+            <p class="field-label">Challenges</p>
+            <p>The challenge today is to switch from the easy material of Scratch to actually learning a new language. Although for the last two weeks, I was also learning a new programming method, Scratch is much more beginner-friendly, and it makes the difficulty of getting a firm understanding of the operation of a coding system rather simple. This week, I need to change my learning method of having the lecture up while going through the slides and course notes on my own computer to go through points that I do not understand that the professor went through too quickly.</p>
+            <p class="field-label">Focus Self-Evaluation</p>
+            <p>I would rate my focus today a 4 because I really want to build a hard foundation of new knowledge that I do not have full control over yet. I focused and went through a variety of course materials ranging from the course notes, developer notes, source code, and of course, the lecture.</p>
+            <p class="field-label">Next step</p>
+            <p>I will keep this curious learning mode when I learn other languages that I am not familiar with in the following units to ensure full understanding of the many coding languages. By doing so, hopefully, I will be able to produce a final project without repetitively going through past course materials over and over again, and the project can be an integration of all that I have learned.</p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="entry-date">2026-09-22 — Harvard CS50</span>
+            <p class="field-label">What I worked on today</p>
+            <p>I worked on the website’s learner’s profile page, and I also finished the first unit, Unit 0. I finished the course notes, materials, and the course work notebook.</p>
+            <p class="field-label">Challenges</p>
+            <p>It is the first time I interacted with Scratch code, because people usually start with this, but I started with python code blocks when I was young. As a result, I would have to go through the Scratch foundational documents, go through the basics and learn about how the interface works. However, I was able to go through the materials and work through the workbook.</p>
+            <p class="field-label">Focus Self-Evaluation</p>
+            <p>I would rank myself a 4 today because I was extra focused in the learning session since this is one of the coding languages that I had really less to no experience with. I was focused on the course notebook and information, and I even looked up extra materials to help my understanding. Overall, I would consider my performance today efficient.</p>
+            <p class="field-label">Next step</p>
+            <p>Since the future courses would be of topics that I already have at least some prior knowledge of, I would want to go at a faster pace, and hopefully turn in a more advanced level of course work to test my own understanding and secure a higher passing rate of the submitted assignments.</p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="entry-date">2026-09-15 — Harvard CS50</span>
+            <p class="field-label">What I worked on today</p>
+            <p>In today’s VLD class, I worked on creating the website first. Since my future path is related to the computer science and engineering field, I created a github page for my VLD portfolio page. To accomplish this, I coded for the program for about half of the class. Following that, I went through part of the video attached to the first week, Week 0’s video. I didn’t get to finish it because it is 2 hours long, but I did get to finish it after class time. It is about foundational knowledge, so I went through it fast.</p>
+            <p class="field-label">Challenges</p>
+            <p>Since it is only the first material available, it is relatively easy for me. The problem is that the video is really long and contains information that I mostly already know, so it is not the most entertaining activity to do. I ended up going through the course notes while watching the video at 2x speed, which made me listen more attentively.</p>
+            <p class="field-label">Focus Self-Evaluation</p>
+            <p>I would say that I would rate my focus today a 3, because I was bored by the video and ended up multitasking to resolve the problem. Although I did not jump to unrelated tasks, I do understand that this dispersion of attention can lead to decreased attainment of knowledge, which would be a more severe problem, especially when the course material grows to be more challenging as it progresses.</p>
+            <p class="field-label">Next step</p>
+            <p>I will keep finding myself methods to enhance productivity next session, and I will find more active activities for myself next session, such as going through the example problem sets. Since there are 11 weeks of courses and a final project, I would like to finish the relatively easier courses within a week starting from week 5 when I am familiar with the course and starting the second week of content, and save more time for my final project.</p>
+          </div>
+
+          <div class="timeline-item">
+            <span class="entry-date">2026-09-08 — Harvard CS50</span>
+            <p class="field-label">What I worked on today</p>
+            <p>I searched through the available options and chose the course that would be my focus in VLD for the following classes.</p>
+            <p class="field-label">Challenges</p>
+            <p>The most challenging part of this task is selecting a course of compatible difficulty. I hope to study a course related to my intended field of study, which is artificial intelligence. I want to look for university resources that can help me. However, some are designated for graduate students, which would be too difficult for me. In other cases, it would take more time than a semester could offer, making the course unavailable.</p>
+            <p class="field-label">Focus Self-Evaluation</p>
+            <p>I would rate myself a 4 because I did not browse off-task websites, and I searched through the topics in increasing speed because I was anxious that I could not find one that suits my needs. I ended up finding the one that I was looking for at last, while also casting my eye on so many other courses that I might take in the future.</p>
+            <p class="field-label">Next step</p>
+            <p>I will continue to show full attention to my work, and I will try to focus on my task just like this time to maximize my working efficiency. I would like the tasks of setting up the website</p>
+          </div>
+
         </div>
 
+        <div class="placeholder-note" style="margin-top: 32px;">
+          Add a new entry after every session, right at the top of the timeline, so the newest one is always first.
+        </div>
       </div>
-
     </main>
-
   </div>
 
 </body>
