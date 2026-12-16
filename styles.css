@@ -2,10 +2,13 @@
 /* =========================================================
    LEARNER PORTFOLIO — FINAL STYLESHEET
    Design: restrained, dark, technology-oriented
-   Priority: readability, organization, maintainability
+   Priorities: readability, organization, evidence, reflection
    ========================================================= */
 
-/* ---------- 1. DESIGN SYSTEM ---------- */
+
+/* =========================================================
+   1. DESIGN SYSTEM
+   ========================================================= */
 
 :root {
   color-scheme: dark;
@@ -40,7 +43,10 @@
   --transition: 160ms ease;
 }
 
-/* ---------- 2. GLOBAL RESET ---------- */
+
+/* =========================================================
+   2. GLOBAL RESET
+   ========================================================= */
 
 * {
   box-sizing: border-box;
@@ -104,7 +110,10 @@ select:focus-visible {
   color: var(--white);
 }
 
-/* ---------- 3. TYPOGRAPHY ---------- */
+
+/* =========================================================
+   3. TYPOGRAPHY
+   ========================================================= */
 
 h1,
 h2,
@@ -171,7 +180,19 @@ pre {
   color: var(--white);
 }
 
-/* ---------- 4. MAIN LAYOUT ---------- */
+.lede {
+  max-width: 700px;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   4. MAIN LAYOUT
+   ========================================================= */
 
 .shell {
   display: grid;
@@ -202,15 +223,23 @@ pre {
   padding: 3.5rem 0 5rem;
 }
 
-/* ---------- 5. SIDEBAR AND NAVIGATION ---------- */
+
+/* =========================================================
+   5. SIDEBAR AND NAVIGATION
+   ========================================================= */
 
 .brand {
+  display: inline-block;
   margin-bottom: 0.35rem;
   color: var(--white);
   font-family: var(--font-heading);
   font-size: 1.3rem;
   font-weight: 600;
   letter-spacing: -0.03em;
+}
+
+.brand:hover {
+  color: var(--blue-soft);
 }
 
 .brand-sub {
@@ -262,14 +291,20 @@ pre {
   line-height: 1.8;
 }
 
-/* ---------- 6. MOBILE NAVIGATION ---------- */
+
+/* =========================================================
+   6. MOBILE NAVIGATION
+   ========================================================= */
 
 .mobile-topbar,
 .mobile-nav {
   display: none;
 }
 
-/* ---------- 7. SECTION HEADINGS ---------- */
+
+/* =========================================================
+   7. SECTION HEADINGS
+   ========================================================= */
 
 .section-heading {
   display: flex;
@@ -298,7 +333,10 @@ pre {
   color: var(--muted);
 }
 
-/* ---------- 8. PANELS AND STATUS ---------- */
+
+/* =========================================================
+   8. PANELS AND STATUS LABELS
+   ========================================================= */
 
 .panel {
   padding: 1.5rem;
@@ -338,7 +376,10 @@ pre {
   border-color: #594C30;
 }
 
-/* ---------- 9. PROGRESS OVERVIEW ---------- */
+
+/* =========================================================
+   9. PROGRESS OVERVIEW
+   ========================================================= */
 
 .progress-overview {
   display: grid;
@@ -370,7 +411,10 @@ pre {
   font-size: 0.85rem;
 }
 
-/* ---------- 10. LEARNING JOURNAL ---------- */
+
+/* =========================================================
+   10. LEARNING JOURNAL
+   ========================================================= */
 
 .journal {
   display: flex;
@@ -444,7 +488,10 @@ pre {
   background: #101A23;
 }
 
-/* ---------- 11. TIMELINE ---------- */
+
+/* =========================================================
+   11. TIMELINE
+   ========================================================= */
 
 .timeline {
   position: relative;
@@ -472,7 +519,10 @@ pre {
   content: "";
 }
 
-/* ---------- 12. PROJECTS ---------- */
+
+/* =========================================================
+   12. PROJECTS
+   ========================================================= */
 
 .project-list {
   display: flex;
@@ -504,7 +554,10 @@ pre {
   font-size: 0.72rem;
 }
 
-/* ---------- 13. EVIDENCE ---------- */
+
+/* =========================================================
+   13. EVIDENCE SECTION
+   ========================================================= */
 
 .evidence-grid {
   display: grid;
@@ -525,6 +578,8 @@ pre {
   border-color: #3B5666;
 }
 
+/* Standard evidence images */
+
 .evidence-card img,
 .evidence-card video {
   width: 100%;
@@ -534,19 +589,51 @@ pre {
   background: var(--bg-sidebar);
 }
 
+/* Portrait screenshot override:
+   Preserves the entire CS50 submission screenshot. */
+
+.evidence-card .evidence-screenshot {
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: top center;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Evidence card content */
+
 .evidence-card-content {
   padding: 1rem;
 }
 
 .evidence-card h3 {
-  margin-bottom: 0.4rem;
+  margin: 0 0 0.5rem;
+  padding: 0 1rem;
   font-size: 1rem;
+}
+
+.evidence-card-content h3 {
+  padding: 0;
 }
 
 .evidence-card p {
   margin-bottom: 0.7rem;
+  padding: 0 1rem;
   font-size: 0.88rem;
 }
+
+.evidence-card-content p {
+  padding: 0;
+}
+
+.evidence-card-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* File type label */
 
 .evidence-type {
   display: inline-block;
@@ -558,7 +645,36 @@ pre {
   letter-spacing: 0.06em;
 }
 
-/* ---------- 14. LEARNER BIO ---------- */
+/* Existing PDF / IMG / LINK icon blocks */
+
+.evidence-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-sidebar);
+  color: var(--blue-soft);
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+}
+
+/* Links inside evidence cards */
+
+.evidence-card a {
+  color: var(--blue);
+}
+
+.evidence-card a:hover {
+  color: var(--blue-soft);
+}
+
+
+/* =========================================================
+   14. LEARNER BIO
+   ========================================================= */
 
 .bio {
   max-width: 780px;
@@ -580,7 +696,10 @@ pre {
   font-size: 1rem;
 }
 
-/* ---------- 15. TABLES ---------- */
+
+/* =========================================================
+   15. TABLES
+   ========================================================= */
 
 table {
   width: 100%;
@@ -614,7 +733,10 @@ tr:last-child td {
   border-bottom: none;
 }
 
-/* ---------- 16. GENERAL DETAILS ---------- */
+
+/* =========================================================
+   16. GENERAL DETAILS
+   ========================================================= */
 
 .placeholder-note {
   padding: 1rem;
@@ -647,7 +769,10 @@ blockquote {
   color: var(--muted);
 }
 
-/* ---------- 17. SCROLLBAR ---------- */
+
+/* =========================================================
+   17. SCROLLBAR
+   ========================================================= */
 
 * {
   scrollbar-width: thin;
@@ -668,7 +793,10 @@ blockquote {
   background: #354554;
 }
 
-/* ---------- 18. RESPONSIVE: TABLET ---------- */
+
+/* =========================================================
+   18. RESPONSIVE — TABLET
+   ========================================================= */
 
 @media (max-width: 860px) {
   :root {
@@ -684,7 +812,10 @@ blockquote {
   }
 }
 
-/* ---------- 19. RESPONSIVE: MOBILE ---------- */
+
+/* =========================================================
+   19. RESPONSIVE — MOBILE
+   ========================================================= */
 
 @media (max-width: 600px) {
   .shell {
@@ -782,7 +913,10 @@ blockquote {
   }
 }
 
-/* ---------- 20. REDUCED MOTION ---------- */
+
+/* =========================================================
+   20. ACCESSIBILITY — REDUCED MOTION
+   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   *,
