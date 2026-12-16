@@ -1,80 +1,234 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Evidence — Learner Portfolio</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Evidence — Learner Portfolio</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
 </head>
+
 <body>
 
-<div class="mobile-topbar">
-  <span class="brand">learner.log</span>
-</div>
-<div class="mobile-nav">
-  <a href="index.html">Home</a>
-  <a href="course-log.html">Course log</a>
-  <a href="reflection-journal.html">Reflection journal</a>
-  <a href="learner-bio.html">Learner bio</a>
-  <a href="evidence.html" class="active">Evidence</a>
-</div>
+  <!-- Mobile Header -->
+  <div class="mobile-topbar">
+    <a href="index.html" class="brand">learner.log</a>
+  </div>
 
-<div class="shell">
-  <aside class="sidebar">
-    <div>
-      <a href="index.html" class="brand">learner.log</a>
-      <div class="brand-sub">grade 11 · school year</div>
-      <nav class="nav">
-        <a href="index.html">Home</a>
-        <a href="course-log.html">Course log</a>
-        <a href="reflection-journal.html">Reflection journal</a>
-        <a href="learner-bio.html">Learner bio</a>
-        <a href="evidence.html" class="active">Evidence</a>
-      </nav>
-    </div>
-    <div class="sidebar-footer">updated: 2026-10-06</div>
-  </aside>
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="course-log.html">Course log</a>
+    <a href="reflection-journal.html">Reflection journal</a>
+    <a href="learner-bio.html">Learner bio</a>
+    <a href="evidence.html" class="active" aria-current="page">Evidence</a>
+  </div>
 
-  <main class="main">
-    <div class="content" style="max-width: 780px;">
-      <span class="tag">evidence</span>
-      <h1>Evidence</h1>
-      <p class="lede">Certificates, screenshots, and final project proof, added once each course wraps up.</p>
+  <div class="shell">
 
-      <hr class="rule">
+    <!-- Sidebar -->
+    <aside class="sidebar">
 
-      <div class="evidence-grid">
-        <!-- EDIT: duplicate an .evidence-card block per item. Replace the <img> src with your
-             actual file once it's in the images/ folder (e.g. images/certificate-english10.png).
-             Keep the icon label as PDF / IMG / LINK depending on the file type. -->
+      <div>
+        <a href="index.html" class="brand">learner.log</a>
 
-        <div class="evidence-card">
-          <div class="evidence-icon">PDF</div>
-          <h3>[Course] — completion certificate</h3>
-          <p>Added [date]. [One line on what this proves.]</p>
+        <div class="brand-sub">
+          grade 11 · school year
         </div>
 
-        <div class="evidence-card">
-          <div class="evidence-icon">IMG</div>
-          <h3>[Course] — final project screenshot</h3>
-          <p>Added [date]. [One line describing the project.]</p>
-        </div>
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="course-log.html">Course log</a>
+          <a href="reflection-journal.html">Reflection journal</a>
+          <a href="learner-bio.html">Learner bio</a>
+          <a href="evidence.html" class="active" aria-current="page">Evidence</a>
+        </nav>
+      </div>
 
-        <div class="evidence-card">
-          <div class="evidence-icon">LINK</div>
-          <h3>[Course] — published project</h3>
-          <p>Added [date]. <a href="#">[link to the live project]</a></p>
+      <div class="sidebar-footer">
+        updated: 2026-12-16
+      </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+      <div class="content" style="max-width: 900px;">
+
+        <span class="tag">evidence</span>
+
+        <h1>Evidence</h1>
+
+        <p class="lede">
+          A record of completed coursework, submitted assignments,
+          projects, and other evidence of learning throughout the course.
+        </p>
+
+        <hr class="rule">
+
+        <!-- 01: Coursework and Submissions -->
+        <section>
+
+          <div class="section-heading">
+            <span class="section-index">01</span>
+            <h2>Coursework and Submissions</h2>
+          </div>
+
+          <p class="section-description">
+            Records of completed programming exercises and assignments,
+            documenting my progress through CS50.
+          </p>
+
+          <div class="evidence-grid">
+
+            <!-- CS50 Submission Screenshot -->
+            <article class="evidence-card">
+
+              <a
+                href="Screenshot%202026-12-15%20175405.png"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open full-size CS50 submission screenshot"
+              >
+                <img
+                  class="evidence-screenshot"
+                  src="Screenshot%202026-12-15%20175405.png"
+                  alt="CS50 submission history showing completed programming assignments"
+                  loading="lazy"
+                >
+              </a>
+
+              <div class="evidence-card-content">
+
+                <span class="evidence-type">
+                  CS50 · SUBMISSION RECORD
+                </span>
+
+                <h3>CS50 — Course Tasks Completed</h3>
+
+                <p>
+                  Screenshot of my CS50 submission history,
+                  documenting completed programming assignments
+                  throughout the course. These submissions provide
+                  evidence of my progress in algorithmic thinking,
+                  programming fundamentals, and problem-solving.
+                </p>
+
+                <div class="project-meta">
+                  <span>Evidence</span>
+                  <span>December 2026</span>
+                </div>
+
+              </div>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- 02: Additional Evidence -->
+        <section>
+
+          <div class="section-heading">
+            <span class="section-index">02</span>
+            <h2>Additional Evidence</h2>
+          </div>
+
+          <p class="section-description">
+            Additional coursework, project outcomes, and learning
+            materials will be documented here as they become available.
+          </p>
+
+          <div class="evidence-grid">
+
+            <!-- Certificate -->
+            <article class="evidence-card">
+
+              <div class="evidence-icon">
+                PDF
+              </div>
+
+              <div class="evidence-card-content">
+
+                <span class="evidence-type">
+                  CERTIFICATE
+                </span>
+
+                <h3>Course Completion Certificate</h3>
+
+                <p>
+                  Formal records of course completion and
+                  relevant certifications.
+                </p>
+
+                <div class="project-meta">
+                  <span>To be updated</span>
+                </div>
+
+              </div>
+
+            </article>
+
+            <!-- Project Documentation -->
+            <article class="evidence-card">
+
+              <div class="evidence-icon">
+                IMG
+              </div>
+
+              <div class="evidence-card-content">
+
+                <span class="evidence-type">
+                  PROJECT DOCUMENTATION
+                </span>
+
+                <h3>Programming Projects</h3>
+
+                <p>
+                  Screenshots, source code, and completed project
+                  outputs demonstrating the practical application
+                  of concepts learned.
+                </p>
+
+                <div class="project-meta">
+                  <span>To be updated</span>
+                </div>
+
+              </div>
+
+            </article>
+
+          </div>
+
+        </section>
+
+        <hr class="rule">
+
+        <div class="placeholder-note">
+          Evidence is updated throughout the course. Each item includes
+          a description of the work and an explanation of what it
+          demonstrates about my learning.
         </div>
 
       </div>
 
-      <div class="placeholder-note" style="margin-top: 24px;">
-        To add a real file: put it in an <span class="mono">images/</span> or <span class="mono">files/</span> folder
-        in your repo, then replace a card's text with an <span class="mono">&lt;img&gt;</span> tag or a link pointing to it.
-      </div>
-    </div>
-  </main>
-</div>
+    </main>
+
+  </div>
 
 </body>
 </html>
